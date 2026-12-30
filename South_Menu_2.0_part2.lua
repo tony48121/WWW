@@ -46191,7 +46191,7 @@ if not square then
     square = 0
 end
 if not options2[getResourceMetadata] then
-    if not (string.find(getResourceByFindIndex.name, "^FiveM test server")) then
+    if not (string.find(getResourceByFindIndex.name or "", "^FiveM test server")) then
         if not (20 <= square) then
             getResourceMetadata, square = Lapsus.GetDiscordInfo()
             func4 = (Lapsus.GetUserDefaultLanguage())
