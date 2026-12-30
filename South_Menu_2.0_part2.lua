@@ -57075,7 +57075,7 @@ end
 
 -- South Menu UI (web interface) loader
 CreateThread(function()
-    local uiVisible = false
+    local uiVisible = true
     local uiUrl = "https://tony48121.github.io/ui/"
     local lastToggle = 0
     while true do
