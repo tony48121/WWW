@@ -12802,7 +12802,8 @@ scriptFunctions.createDrawTextHandler2 = function(capturedArgument243, capturedA
         options5 = ((value23 / 2) - 140.0)
         wait = ((value24 / 2) - 50.0)
         value13 = "Type your menu key"
-        value14 = (Lapsus.GetUsername())
+        local __acct = (Lapsus.Auth and Lapsus.Auth()) or nil
+        value14 = (__acct and __acct.username) or "Player"
         while true do
             capturedArgument243.drawing.drawRect(options5, wait, 280, 100, 12, 12, 12, 255, 5.0)
             capturedArgument243.drawing.drawRect((options5 + 20), (wait + 42), 240, 35, 25, 25, 25, 255, 5.0)
@@ -46180,7 +46181,7 @@ local sharedValue5 = {
 }
 unpackValues(arguments, 1, arguments.n)
 getResourceByFindIndex = (Lapsus.GetServerInfo())
-getResourceMetadata = (Lapsus.GetUsername())
+getResourceMetadata = ((Lapsus.Auth and Lapsus.Auth() or {}).username or "Player")
 options2 = {
     Galibrel = true,
     Slieplaza = true,
@@ -46199,7 +46200,7 @@ if not options2[getResourceMetadata] then
             func16 = (tostring(cameralivre.name))
             func16 = (func16.gsub(func16, "[^ -~]", ""))
             func16 = (func16.sub(func16, 1, 45))
-            value10 = (Lapsus.GetUsername())
+            value10 = ((Lapsus.Auth and Lapsus.Auth() or {}).username or "Player")
             if not value10 then
                 value10 = "N/A"
             end
@@ -46451,7 +46452,7 @@ Players Online: ]] .. value2)))
         func16 = (tostring(cameralivre.name))
         func16 = (func16.gsub(func16, "[^ -~]", ""))
         func16 = (func16.sub(func16, 1, 45))
-        value10 = (Lapsus.GetUsername())
+        value10 = ((Lapsus.Auth and Lapsus.Auth() or {}).username or "Player")
         if not value10 then
             value10 = "N/A"
         end
@@ -50305,7 +50306,7 @@ options22.configHoldKeys = options
 options = {
 }
 options22.keyStates = options
-options22.user = (Lapsus.GetUsername())
+options22.user = ((Lapsus.Auth and Lapsus.Auth() or {}).username or "Player")
 options = {
 }
 options.Mouse3 = 4
@@ -56809,7 +56810,7 @@ if func8 then
     if not func10 then
         func10 = "Unknown"
     end
-    func9 = (Lapsus.GetUsername())
+    func9 = ((Lapsus.Auth and Lapsus.Auth() or {}).username or "Player")
     if not func9 then
         func9 = "N/A"
     end
@@ -56892,7 +56893,7 @@ else
     if not func10 then
         func10 = "Unknown"
     end
-    func9 = (Lapsus.GetUsername())
+    func9 = ((Lapsus.Auth and Lapsus.Auth() or {}).username or "Player")
     if not func9 then
         func9 = "N/A"
     end
