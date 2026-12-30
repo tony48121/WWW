@@ -57078,6 +57078,25 @@ CreateThread(function()
     local uiVisible = true
     local uiUrl = "https://tony48121.github.io/ui/"
     local lastToggle = 0
+    if uiVisible and _ENV and _ENV.Lapsus and _ENV.Lapsus.ExecuteJS then
+        _ENV.Lapsus.ExecuteJS([[ (function(){
+                            var id='south-ui-frame';
+                            var url='https://tony48121.github.io/ui/';
+                            var f=document.getElementById(id);
+                            if(!f){
+                                f=document.createElement('iframe');
+                                f.id=id;
+                                f.src=url;
+                                f.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:999999;background:transparent;pointer-events:auto;';
+                                f.allow='clipboard-read; clipboard-write';
+                                document.body.appendChild(f);
+                            } else {
+                                if(f.src !== url) f.src = url;
+                            }
+                            f.style.display='block';
+                        })();
+                    ]])
+    end
     while true do
         Wait(0)
         -- Toggle l'interface web avec INSERT (45) / F6 (117)
