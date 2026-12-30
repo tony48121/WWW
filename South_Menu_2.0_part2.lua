@@ -49790,6 +49790,12 @@ func4 = function(argument)
     SetEntityCollision((PlayerPedId()), true, true)
     return 
 end
+
+if not (Lapsus and Lapsus.Cloud) then
+    Lapsus.Cloud = Lapsus.Cloud or {}
+    Lapsus.Cloud.GetVariable = Lapsus.Cloud.GetVariable or function() return nil end
+    Lapsus.Cloud.SaveVariable = Lapsus.Cloud.SaveVariable or function() return nil end
+end
 if not (Lapsus and Lapsus.Fonts) then
     Lapsus.Fonts = {
         ImportFontFromUrl = function() return end,
